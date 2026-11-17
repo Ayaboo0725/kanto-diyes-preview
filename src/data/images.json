@@ -1,0 +1,197 @@
+{
+  "inasal-hero": {
+    "widths": [
+      480,
+      960,
+      1400
+    ],
+    "w": 1400,
+    "h": 1867,
+    "credit": "Google Maps diner photo"
+  },
+  "inasal-plate": {
+    "widths": [
+      480,
+      960,
+      1400
+    ],
+    "w": 1400,
+    "h": 1867,
+    "credit": "Google Maps diner photo"
+  },
+  "pork-ribs": {
+    "widths": [
+      480,
+      960,
+      1400
+    ],
+    "w": 1400,
+    "h": 1050,
+    "credit": "Google Maps diner photo"
+  },
+  "prawns": {
+    "widths": [
+      480,
+      960,
+      1400
+    ],
+    "w": 1400,
+    "h": 1867,
+    "credit": "Google Maps diner photo"
+  },
+  "prawns-ribs": {
+    "widths": [
+      480,
+      960,
+      1400
+    ],
+    "w": 1400,
+    "h": 1867,
+    "credit": "Google Maps diner photo"
+  },
+  "ribs-chicken": {
+    "widths": [
+      480,
+      960,
+      1400
+    ],
+    "w": 1400,
+    "h": 1867,
+    "credit": "Google Maps diner photo"
+  },
+  "storefront-night": {
+    "widths": [
+      480,
+      960,
+      1400
+    ],
+    "w": 1400,
+    "h": 1050,
+    "credit": "Google Maps diner photo"
+  },
+  "shell-cabinet": {
+    "widths": [
+      480,
+      960,
+      1400
+    ],
+    "w": 1400,
+    "h": 1867,
+    "credit": "Google Maps diner photo"
+  },
+  "takeout-beach": {
+    "widths": [
+      480,
+      960,
+      1400
+    ],
+    "w": 1400,
+    "h": 1050,
+    "credit": "Google Maps diner photo"
+  },
+  "batchoy-egg": {
+    "widths": [
+      480,
+      960,
+      1153
+    ],
+    "w": 1153,
+    "h": 2048,
+    "credit": "Kanto 10 on Facebook"
+  },
+  "batchoy-dry": {
+    "widths": [
+      480,
+      960,
+      1153
+    ],
+    "w": 1153,
+    "h": 2048,
+    "credit": "Kanto 10 on Facebook"
+  },
+  "halo-halo": {
+    "widths": [
+      480,
+      960,
+      1600,
+      1730
+    ],
+    "w": 1730,
+    "h": 2048,
+    "credit": "Kanto 10 on Facebook"
+  },
+  "wall-sign": {
+    "widths": [
+      480,
+      960,
+      1003
+    ],
+    "w": 1003,
+    "h": 720,
+    "credit": "Kanto 10 on Facebook"
+  },
+  "set-short-ribs": {
+    "widths": [
+      480,
+      960
+    ],
+    "w": 960,
+    "h": 600,
+    "credit": "Kanto 10 on Facebook"
+  },
+  "set-squid": {
+    "widths": [
+      480,
+      960
+    ],
+    "w": 960,
+    "h": 880,
+    "credit": "Kanto 10 on Facebook"
+  },
+  "set-inasal": {
+    "widths": [
+      480,
+      960
+    ],
+    "w": 960,
+    "h": 624,
+    "credit": "Kanto 10 on Facebook"
+  },
+  "set-pork-ribs": {
+    "widths": [
+      480,
+      960
+    ],
+    "w": 960,
+    "h": 582,
+    "credit": "Kanto 10 on Facebook"
+  },
+  "set-pork-belly": {
+    "widths": [
+      480,
+      960
+    ],
+    "w": 960,
+    "h": 857,
+    "credit": "Kanto 10 on Facebook"
+  },
+  "logo-rooster": {
+    "widths": [
+      480,
+      960
+    ],
+    "w": 960,
+    "h": 616,
+    "credit": "Kanto 10 logo"
+  },
+  "logo-round": {
+    "widths": [
+      480,
+      960,
+      1212
+    ],
+    "w": 1212,
+    "h": 1216,
+    "credit": "Kanto 10 logo"
+  }
+}

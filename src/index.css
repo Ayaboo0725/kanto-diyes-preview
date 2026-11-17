@@ -1,0 +1,297 @@
+@import 'tailwindcss';
+
+/* ───────────────────────── Design tokens ─────────────────────────
+   Palette pulled from the restaurant itself: charcoal + coals, the
+   annatto/achuete orange that gives inasal its colour, calamansi
+   yellow, banana-leaf green, and the cream of steamed rice.        */
+@theme {
+  --color-char: #0d0b09;
+  --color-soot: #15120f;
+  --color-ash: #241f1a;
+  --color-smoke: #3a332b;
+  --color-cream: #f4ecdc;
+  --color-rice: #fbf6ec;
+  --color-bone: #d9cdb6;
+  --color-dust: #9d907c;
+  --color-ember: #ff6a2b;
+  --color-flame: #ff8f3d;
+  --color-annatto: #c9411b;
+  --color-calamansi: #f2c230;
+  --color-leaf: #2f6b34;
+  --color-leaf-deep: #16301a;
+  --color-chili: #c4160c;
+
+  --font-display: 'Big Shoulders Display', Impact, 'Arial Narrow', sans-serif;
+  --font-serif: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-char);
+    color: var(--color-cream);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-char);
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-ember);
+    color: var(--color-char);
+  }
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-calamansi);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: -4rem;
+    z-index: 200;
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    background: var(--color-calamansi);
+    color: var(--color-char);
+    font-weight: 700;
+    transition: top 0.2s;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  .container-x {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 1440px;
+    padding-inline: clamp(1rem, 4vw, 3.5rem);
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.82;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      color 0.45s var(--ease-out-expo),
+      border-color 0.45s var(--ease-out-expo),
+      transform 0.45s var(--ease-out-expo);
+  }
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    transform: translateY(101%);
+    transition: transform 0.55s var(--ease-out-expo);
+  }
+  .btn:hover::before,
+  .btn:focus-visible::before {
+    transform: translateY(0);
+  }
+  .btn-ember {
+    background: var(--color-ember);
+    color: var(--color-char);
+  }
+  .btn-ember::before {
+    background: var(--color-cream);
+  }
+  .btn-ghost {
+    border: 1px solid color-mix(in oklab, var(--color-cream) 35%, transparent);
+    color: var(--color-cream);
+    backdrop-filter: blur(8px);
+    background: color-mix(in oklab, var(--color-char) 25%, transparent);
+  }
+  .btn-ghost::before {
+    background: var(--color-cream);
+  }
+  .btn-ghost:hover,
+  .btn-ghost:focus-visible {
+    color: var(--color-char);
+    border-color: var(--color-cream);
+  }
+  .btn-dark {
+    background: var(--color-char);
+    color: var(--color-cream);
+  }
+  .btn-dark::before {
+    background: var(--color-ember);
+  }
+  .btn-dark:hover,
+  .btn-dark:focus-visible {
+    color: var(--color-char);
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.5s var(--ease-out-expo);
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Film grain over everything, very subtle */
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: -50%;
+    z-index: 90;
+    pointer-events: none;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 1.2s steps(6) infinite;
+  }
+  @keyframes grain {
+    0% { transform: translate(0, 0); }
+    20% { transform: translate(-3%, 2%); }
+    40% { transform: translate(2%, -3%); }
+    60% { transform: translate(-2%, -1%); }
+    80% { transform: translate(3%, 3%); }
+    100% { transform: translate(0, 0); }
+  }
+
+  .paper {
+    background-color: var(--color-cream);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgb(255 255 255 / 0.55), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgb(201 65 27 / 0.06), transparent 40%);
+    color: var(--color-char);
+  }
+
+  /* SplitText line masks (overflow: clip) would cut descenders & italic overhang */
+  [data-split] > div {
+    padding: 0 0.06em 0.16em;
+    margin: 0 -0.06em -0.16em;
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px currentColor;
+  }
+
+  .ember-text {
+    background: linear-gradient(100deg, #ffd27a 0%, #ff8f3d 35%, #ff5a1f 60%, #c9411b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  /* Scroll cue line */
+  .scroll-cue {
+    position: relative;
+    width: 1px;
+    height: 56px;
+    overflow: hidden;
+    background: color-mix(in oklab, var(--color-cream) 18%, transparent);
+  }
+  .scroll-cue::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -40%;
+    width: 1px;
+    height: 40%;
+    background: var(--color-ember);
+    animation: cue 2.2s var(--ease-in-out-quart) infinite;
+  }
+  @keyframes cue {
+    0% { top: -40%; }
+    100% { top: 100%; }
+  }
+
+  .live-dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+  }
+  .live-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @keyframes ping {
+    75%, 100% { transform: scale(2.6); opacity: 0; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .grain::after {
+    animation: none;
+  }
+}
